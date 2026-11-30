@@ -1,0 +1,194 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1012">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="GYMZAX.uz — telefon raqam va SMS kod orqali kirish">
+  <title>GYMZAX.uz — Kirish</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/login.css' %}?v=2">
+  <script src="{% static 'js/login.js' %}?v=2" defer></script>
+</head>
+<body>
+  <!-- Fon: yashil/ko'k nur va orqadagi yozuvlar (desktop dizayndagidek) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__glow bg__glow--lime"></div>
+    <div class="bg__glow bg__glow--blue"></div>
+    <div class="bg__words">
+      <span>Lift · Run · Repeat · Gymzax · Lift · Run · Repeat</span>
+      <span>Train · Lift · Stronger · Faster · Train · Lift</span>
+      <span>No limits · Gymzax · Stronger · No limits · Gymzax</span>
+    </div>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="/" aria-label="GYMZAX.uz">
+      <span class="logo__mark" aria-hidden="true">G</span>
+      <span class="logo__text">GYMZAX<span>.uz</span></span>
+    </a>
+    <div class="lang" role="group" aria-label="Til / Language">
+      <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+      <button type="button" data-lang="oz" aria-pressed="false">ЎЗ</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+
+  <div class="pulse" aria-hidden="true">
+    <i></i>
+    <svg viewBox="0 0 64 24">
+      <path class="pulse__base" d="M0 12h18l4-9 6 18 5-13 3 4h28"/>
+      <path class="pulse__beam" pathLength="100" d="M0 12h18l4-9 6 18 5-13 3 4h28"/>
+    </svg>
+    <i></i>
+  </div>
+
+  <main class="wrap">
+    <section class="card" id="card" data-mode="signin" data-step="phone">
+      <p class="notice" id="notice" role="alert" hidden></p>
+      <noscript><p class="notice">JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+
+      <div class="tabs" role="tablist">
+        <span class="tabs__pill" aria-hidden="true"></span>
+        <button class="tab" type="button" role="tab" data-mode="signin" aria-selected="true" data-i18n="signin">Kirish</button>
+        <button class="tab" type="button" role="tab" data-mode="signup" aria-selected="false" data-i18n="signup">Roʻyxatdan oʻtish</button>
+      </div>
+
+      <!-- ============ 1-qadam: raqam (+ ro'yxatdan o'tishda ism, familiya) ============ -->
+      <form class="step" id="stepPhone" novalidate>
+        <ol class="stepper only-signup" aria-hidden="true">
+          <li class="stepper__item" data-s="1"><span class="stepper__num">01</span><span data-i18n="step_name">Ism</span></li>
+          <li class="stepper__item" data-s="2"><span class="stepper__num">02</span><span data-i18n="step_phone">Raqam</span></li>
+          <li class="stepper__item" data-s="3"><span class="stepper__num">03</span><span data-i18n="step_code">Kod</span></li>
+        </ol>
+
+        <h1 class="title">
+          <span class="only-signin" data-i18n="title_signin">Xush kelibsiz</span>
+          <span class="only-signup"><span data-i18n="title_signup">Akkaunt ochish</span><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 4.5 13.6h6.6L9.9 22l9.6-12.1h-6.7L13.6 2Z"/></svg></span>
+        </h1>
+        <p class="sub">
+          <span class="only-signin" data-i18n="sub_signin">Raqamingizni kiriting — SMS orqali kod yuboramiz</span>
+          <span class="only-signup" data-i18n="sub_signup">Ism, familiya va telefon raqam. Parol yoʻq — SMS kod bilan kirasiz.</span>
+        </p>
+
+        <div class="names only-signup">
+          <div>
+            <label class="field" id="firstField">
+              <span class="sr-only" data-i18n="ph_first">Ism</span>
+              <input id="firstName" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Ism" data-i18n-ph="ph_first" aria-describedby="firstError">
+            </label>
+            <p class="error" id="firstError" role="alert"></p>
+          </div>
+          <div>
+            <label class="field" id="lastField">
+              <span class="sr-only" data-i18n="ph_last">Familiya</span>
+              <input id="lastName" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Familiya" data-i18n-ph="ph_last" aria-describedby="lastError">
+            </label>
+            <p class="error" id="lastError" role="alert"></p>
+          </div>
+        </div>
+
+        <label class="field field--phone" id="phoneField">
+          <span class="field__prefix">+998</span>
+          <span class="sr-only" data-i18n="ph_phone">Telefon raqam</span>
+          <input id="phone" name="tel-national" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Telefon raqam" data-i18n-ph="ph_phone" aria-describedby="phoneError">
+        </label>
+        <p class="error" id="phoneError" role="alert"></p>
+
+        <label class="check">
+          <input type="checkbox" id="remember" checked>
+          <span class="check__box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.4 6.3 4.9 8.7 9.6 3.6"/></svg></span>
+          <span data-i18n="remember">Meni eslab qol</span>
+        </label>
+
+        <button class="btn" type="submit" id="sendBtn">
+          <span class="btn__label" data-i18n="get_code">Kod olish</span>
+          <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </button>
+
+        <p class="switch">
+          <span class="only-signin"><span data-i18n="no_account">Akkauntingiz yoʻqmi?</span> <button type="button" data-mode="signup" data-i18n="signup_link">Roʻyxatdan oʻting</button></span>
+          <span class="only-signup"><span data-i18n="have_account">Akkauntingiz bormi?</span> <button type="button" data-mode="signin" data-i18n="signin_link">Kirish</button></span>
+        </p>
+      </form>
+
+      <!-- ============ 2-qadam: 6 xonali SMS kod ============ -->
+      <form class="step" id="stepCode" novalidate hidden>
+        <button type="button" class="back" id="backBtn">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          <span data-i18n="change_number">Raqamni oʻzgartirish</span>
+        </button>
+
+        <ol class="stepper only-signup" aria-hidden="true">
+          <li class="stepper__item" data-s="1"><span class="stepper__num">01</span><span data-i18n="step_name">Ism</span></li>
+          <li class="stepper__item" data-s="2"><span class="stepper__num">02</span><span data-i18n="step_phone">Raqam</span></li>
+          <li class="stepper__item" data-s="3"><span class="stepper__num">03</span><span data-i18n="step_code">Kod</span></li>
+        </ol>
+
+        <h1 class="title" data-i18n="title_code">Kodni kiriting</h1>
+        <p class="sub" id="codeSub"></p>
+
+        <div class="otp" id="otp">
+          <div class="otp__cells" aria-hidden="true">
+            <span class="otp__cell"></span><span class="otp__cell"></span><span class="otp__cell"></span>
+            <span class="otp__cell"></span><span class="otp__cell"></span><span class="otp__cell"></span>
+          </div>
+          <input class="otp__input" id="otpInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" data-i18n-aria="otp_label" aria-label="6 xonali SMS kod" aria-describedby="codeError">
+        </div>
+        <p class="error" id="codeError" role="alert"></p>
+        <p class="info" id="codeInfo" role="status" hidden></p>
+
+        <button class="btn" type="submit" id="verifyBtn">
+          <span class="btn__label" data-i18n="verify">Tasdiqlash</span>
+          <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </button>
+
+        <p class="resend">
+          <span id="resendTimer"></span>
+          <button type="button" id="resendBtn" data-i18n="resend" hidden>Kodni qayta yuborish</button>
+        </p>
+      </form>
+
+      <!-- ============ 3-qadam: tayyor ============ -->
+      <div class="step done" id="stepDone" hidden>
+        <div class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></svg></div>
+        <h1 class="title" id="doneTitle"></h1>
+        <p class="sub" id="doneSub"></p>
+        <div class="profile">
+          <div class="profile__avatar" id="avatar" aria-hidden="true"></div>
+          <div class="profile__meta">
+            <div class="profile__name" id="profileName"></div>
+            <div class="profile__phone" id="profilePhone"></div>
+          </div>
+        </div>
+        <button class="btn" type="button" id="continueBtn">
+          <span class="btn__label" data-i18n="continue">Davom etish</span>
+          <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </button>
+        <button class="link-btn" type="button" id="logoutBtn" data-i18n="logout">Chiqish</button>
+      </div>
+    </section>
+
+    <p class="privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3.4 8.6-7 10-3.6-1.4-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span data-i18n="privacy">Maʼlumotlaringiz hech qachon uchinchi shaxslarga berilmaydi</span>
+    </p>
+  </main>
+
+  <!-- TEST rejim: SMS o'rniga kod shu yerda ko'rinadi (real SMS ulanganda chiqmaydi) -->
+  <button class="devcode" id="devcode" type="button" hidden>
+    <span class="devcode__tag">TEST</span>
+    <span data-i18n="dev_text">SMS oʻrniga:</span>
+    <span class="devcode__code" id="devcodeValue"></span>
+    <span class="devcode__tap" data-i18n="dev_tap">bosing</span>
+  </button>
+  <form hidden>{% csrf_token %}</form>
+</body>
+</html>

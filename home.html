@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gym Shop</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-page">
+    <main class="dashboard">
+        <div>
+            <p class="eyebrow">Gym Shop</p>
+            <h1>Xush kelibsiz, {{ request.user.username }}!</h1>
+            <p>Loyiha ishga tayyor. Keyingi funksiyalarni shu joydan ishlab chiqamiz.</p>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="secondary-button">Chiqish</button>
+        </form>
+    </main>
+    {% load static %}
+    <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
